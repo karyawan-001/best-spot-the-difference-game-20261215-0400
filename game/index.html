@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Pictures — Spot the Difference</title>
+<meta name="description" content="Two near-identical hand-drawn pictures, a handful of sneaky differences. Click either picture to ring what changed. Three scenes: a lantern harbor at dusk, a morning market street, and a cozy bakery.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: radial-gradient(1200px 700px at 50% -10%, #3a3278 0%, #211c4e 55%, #171438 100%);
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, "DejaVu Sans", sans-serif;
+    color: #f7ead0;
+  }
+  main {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding: 18px 14px 22px;
+  }
+  .stage {
+    width: min(1280px, 100%);
+    aspect-ratio: 16 / 9;
+    border-radius: 22px;
+    box-shadow: 0 30px 70px rgba(4, 2, 24, 0.65), 0 4px 18px rgba(4, 2, 24, 0.5);
+    overflow: hidden;
+    background: #252052;
+  }
+  canvas#game {
+    display: block; width: 100%; height: 100%;
+    cursor: crosshair; touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  p.howto {
+    margin: 0; max-width: 1280px; text-align: center;
+    font-size: 14.5px; line-height: 1.55; color: rgba(247, 234, 208, 0.82);
+  }
+  p.howto b { color: #ffd166; font-weight: 700; }
+  kbd {
+    display: inline-block; padding: 1px 7px; border-radius: 6px;
+    background: rgba(247, 234, 208, 0.12);
+    border: 1px solid rgba(247, 234, 208, 0.35);
+    border-bottom-width: 2.5px;
+    font-family: inherit; font-size: 12.5px; font-weight: 700; color: #f7ead0;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="stage">
+    <canvas id="game" width="1280" height="720"
+      aria-label="Twin Pictures spot-the-difference game. Two pictures side by side; click where they differ."></canvas>
+  </div>
+  <p class="howto">
+    <b>How to play:</b> the two pictures look identical — they are not.
+    Click <b>either</b> picture where they differ to ring the change on both.
+    Wrong clicks cost 5 seconds and 40 points.
+    <kbd>H</kbd> hint &nbsp;<kbd>R</kbd> restart &nbsp;<kbd>N</kbd> next scene
+    &nbsp;<kbd>1</kbd>–<kbd>3</kbd> jump to a scene &nbsp;<kbd>P</kbd> pause
+  </p>
+</main>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
